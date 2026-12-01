@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #d7ebe6;
+  --bg-mid: #c3e0d9;
+  --bg-deep: #9ecfc4;
+  --sidebar: rgba(255, 255, 255, 0.28);
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-solid: #ffffff;
+  --surface-muted: rgba(245, 252, 250, 0.9);
+  --ink: #1a2b2a;
+  --ink-soft: #35504c;
+  --ink-muted: #6b8580;
+  --ink-faint: #95ada8;
+  --border: rgba(255, 255, 255, 0.55);
+  --border-strong: rgba(140, 180, 172, 0.45);
+  --accent: #1f8a7e;
+  --accent-hover: #18756b;
+  --accent-soft: rgba(31, 138, 126, 0.16);
+  --accent-glow: rgba(31, 138, 126, 0.28);
+  --mint: #8fd4c4;
+  --mint-soft: rgba(143, 212, 196, 0.4);
+  --lavender: #a8c9c4;
+  --lavender-soft: rgba(168, 201, 196, 0.4);
+  --peach: #9ed0c6;
+  --peach-soft: rgba(158, 208, 198, 0.45);
+  --warn: #c4843a;
+  --warn-soft: rgba(243, 210, 168, 0.55);
+  --danger: #d45d5d;
+  --danger-soft: rgba(212, 93, 93, 0.15);
+  --ring: rgba(31, 138, 126, 0.35);
+  --shadow: 0 18px 50px rgba(30, 80, 72, 0.12);
+  --shadow-soft: 0 8px 24px rgba(30, 80, 72, 0.08);
+  --radius-panel: 28px;
+  --radius-card: 22px;
+  --radius-control: 999px;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(220, 245, 238, 0.95), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 90% 20%, rgba(140, 200, 190, 0.55), transparent 50%),
+    radial-gradient(ellipse 60% 45% at 50% 100%, rgba(90, 170, 158, 0.35), transparent 55%),
+    linear-gradient(160deg, #e4f4ef 0%, #cfe8e1 45%, #b5dcd3 100%);
+  color: var(--ink);
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.glass-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(22px) saturate(1.2);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+}
+
+.glass-soft {
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 180ms ease-out;
+}
+
+.animate-rise-in {
+  animation: rise-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-slide-in {
+  animation: slide-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.prose-note h1,
+.prose-note h2,
+.prose-note h3 {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  color: var(--ink);
+  margin: 1.25em 0 0.4em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-rise-in,
+  .animate-slide-in {
+    animation: none;
+  }
+}
